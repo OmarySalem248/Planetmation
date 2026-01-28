@@ -16,7 +16,7 @@ public class GameLauncher {
 
         GamePanel panel = new GamePanel(game);
 
-        JFrame frame = new JFrame("Grid Mining Game");
+        JFrame frame = new JFrame("PlanetMation");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 300);
         frame.add(panel);
