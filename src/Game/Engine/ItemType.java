@@ -1,7 +1,8 @@
 package Game.Engine;
 
 public enum ItemType {
-    ROCK,
+
     WOOD,
+    STONE,
     IRON_ORE
 }

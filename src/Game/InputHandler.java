@@ -4,8 +4,10 @@ import Game.Engine.Actions.MoveAction;
 import Game.Engine.Game;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
-public class InputHandler implements KeyListener {
+public class InputHandler implements KeyListener, MouseListener {
 
     private final Game game;
 
@@ -29,6 +31,57 @@ public class InputHandler implements KeyListener {
         }
     }
 
+
     @Override public void keyReleased(KeyEvent e) {}
     @Override public void keyTyped(KeyEvent e) {}
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        if (e.getButton() != MouseEvent.BUTTON1) return;
+
+        int tileSize = 20;
+
+        // Screen → tile in viewport
+        int screenTileX = e.getX() / tileSize;
+        int screenTileY = e.getY() / tileSize;
+
+        // Viewport tile → world tile (camera offset)
+        int worldX = game.getCamera().getX() + screenTileX;
+        int worldY = game.getCamera().getY() + screenTileY-1;
+
+        // Bounds safety
+        if (!game.getWorld().inBounds(worldX, worldY)) {
+            System.out.println("Click OOB: " + worldX + "," + worldY);
+            return;
+        }
+
+        // Debug (keep while testing)
+        System.out.println("Click screen tile: " + screenTileX + "," + screenTileY);
+        System.out.println("Click world tile: " + worldX + "," + worldY);
+
+        game.clickAtCell(worldX, worldY);
+    }
+
+
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+
+    }
+
 }

@@ -33,14 +33,16 @@ public class Game {
                 world.getWidth(),
                 world.getHeight()
         );
+        camera.centerOn(world.getPlayer().getX(), world.getPlayer().getY());
+
     }
 
     /**
      * Called by the UI when the user clicks a cell.
      * Coordinates are already in WORLD CELL SPACE.
      */
-    public void clickAtCell(int cellX, int cellY) {
-        world.interactAtCell(cellX, cellY);
+    public void clickAtCell(int x, int y) {
+        world.clickTile(x, y);
     }
 
     public void performAction(Action action) {
@@ -53,6 +55,7 @@ public class Game {
     public Camera getCamera() {
         return camera;
     }
+
 }
 
 

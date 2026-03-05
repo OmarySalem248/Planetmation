@@ -1,21 +1,24 @@
 package Game.Engine.World.EnviObjects;
 
+import Game.ClickInteractable;
 import Game.Engine.ItemStack;
 import Game.Engine.Player;
 import Game.Engine.World.World;
 
 import java.awt.*;
 
-public abstract class EnviObject {
+public abstract class EnviObject implements ClickInteractable {
 
     protected int health;
 
     private boolean interactable;
     protected int cellX, cellY;
+    protected boolean collidable;
 
     public EnviObject(int health) {
         this.health = health;
         this.interactable = true;
+        this.collidable = false;
     }
 
     public abstract void interact(Player player, World world);
@@ -25,8 +28,11 @@ public abstract class EnviObject {
         cellY = y;
     }
     public void render(Graphics g, int x, int y, int width, int height) {
-        g.setColor(Color.GRAY); // default placeholder
+        g.setColor(Color.GRAY);
         g.fillRect(x, y, width, height);
+    }
+    public boolean getCollidable(){
+        return collidable;
     }
 
     public int getCellX() { return cellX; }
@@ -36,7 +42,9 @@ public abstract class EnviObject {
 
     public void damage(int amount) { health -= amount; }
 
-    public boolean isInteractable() {
-        return this.interactable;
+
+    @Override
+    public void onLeftClick(Player player, World world) {
+        this.interact(player,world);
     }
 }

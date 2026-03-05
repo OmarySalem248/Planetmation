@@ -9,6 +9,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import Game.InputHandler;
 
 import Game.Engine.Game;
 
@@ -28,18 +29,9 @@ public class GameWindow {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        // Input belongs here
 
-        frame.addMouseListener(new MouseAdapter() {
-            public void mousePressed(MouseEvent e) {
-                int cellSize = 20; // pick a fixed size for simplicity
-                int cellX = e.getX() / cellSize;
-                int cellY = e.getY() / cellSize;
 
-                game.getWorld().interactAtCell(cellX, cellY);
-            }
 
-        });
 
     }
 

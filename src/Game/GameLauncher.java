@@ -9,7 +9,7 @@ public class GameLauncher {
     public static void main(String[] args) {
 
         Game game = new Game(
-                40, 30,   // world size (cells)
+                40, 40,   // world size (cells)
                 20, 15    // view size (cells)
         );
 
@@ -20,7 +20,9 @@ public class GameLauncher {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(400, 300);
         frame.add(panel);
-        frame.addKeyListener(new InputHandler(game));
+        InputHandler input = new InputHandler(game);
+        frame.addKeyListener(input);
+        frame.addMouseListener(input);
         frame.setVisible(true);
 
         // game loop

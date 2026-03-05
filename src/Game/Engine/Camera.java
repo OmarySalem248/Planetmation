@@ -1,26 +1,55 @@
 package Game.Engine;
 
 public class Camera {
-    private int camX, camY;
-    private int viewWidth, viewHeight;
+
+    private int x;
+    private int y;
+    private int viewWidth;
+    private int viewHeight;
 
     public Camera(int viewWidth, int viewHeight) {
         this.viewWidth = viewWidth;
         this.viewHeight = viewHeight;
     }
 
-    public void follow(Player player, int worldWidth, int worldHeight) {
-        camX = player.getX() - viewWidth / 2;
-        camY = player.getY() - viewHeight / 2;
+    public void follow(Player p, int worldW, int worldH) {
+        x = p.getX() - viewWidth / 2;
+        y = p.getY() - viewHeight / 2;
 
-        camX = Math.max(0, Math.min(camX, worldWidth - viewWidth));
-        camY = Math.max(0, Math.min(camY, worldHeight - viewHeight));
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (x > worldW - viewWidth) x = worldW - viewWidth;
+        if (y > worldH - viewHeight) y = worldH - viewHeight;
     }
 
-    public int getCamX() { return camX; }
-    public int getCamY() { return camY; }
-    public int getViewWidth() { return viewWidth; }
-    public int getViewHeight() { return viewHeight; }
+
+    // 👇 THESE are the functions you asked about
+
+    public int getWorldX(int screenTileX) {
+        return x + screenTileX;
+    }
+
+    public int getWorldY(int screenTileY) {
+        return y + screenTileY;
+    }
+
+    public int getX() { return x; }
+    public int getY() { return y; }
+
+    public int getViewWidth() {
+        return this.viewWidth;
+    }
+
+    public int getViewHeight() {
+        return  this.viewHeight;
+    }
+
+    public void centerOn(int worldX, int worldY) {
+        x = worldX - viewWidth / 2;
+        y = worldY - viewHeight / 2;
+    }
+
+
 }
 
 

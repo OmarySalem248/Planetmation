@@ -20,10 +20,13 @@ public class MoveAction extends Action {
         int newX = player.getX() + dx;
         int newY = player.getY() + dy;
 
-        // optional: bounds check
+
         if (newX < 0 || newY < 0 ||
                 newX >= game.getWorld().getWidth() ||
                 newY >= game.getWorld().getHeight()) {
+            return;
+        }
+        if(game.getWorld().getTileAt(newX,newY).getCollide()){
             return;
         }
 
